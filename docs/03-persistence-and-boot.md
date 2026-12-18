@@ -7,7 +7,7 @@
 | `/etc/hotplug.d/iface/98-464xlat-start` | 755 | Starts CLAT immediately when `zte_wan6` is up |
 | `/etc/init.d/clat464` | 755 | Non-blocking fallback starter |
 | `/etc/rc.d/S99clat464` | symlink | Enables the fallback at boot |
-| `/etc/resolv-464.conf` | 644 | Carrier IPv6 DNS64 resolver |
+| `/etc/resolv-464.conf` | 644 | Public IPv4/IPv6 resolvers |
 | `/etc/firewall.user` | 644 | Stock file (no custom rules) |
 
 Removed during cleanup:

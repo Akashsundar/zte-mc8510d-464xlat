@@ -5,7 +5,8 @@ Documentation of an offline configuration-backup jailbreak of the ZTE MC8510D
 makes an IPv4-only LAN work behind an IPv6-only mobile APN.
 
 > **Privacy:** every password, IMEI, subscriber address, MAC address, and
-> device-specific suffix has been replaced with a placeholder. See
+> device-specific value has been replaced with a placeholder; the documented
+> backup suffix is a model-wide constant shared by all MC8510D units. See
 > [SECURITY.md](SECURITY.md). No backup images, flash dumps, password hashes,
 > or logs containing live addresses are included.
 
@@ -22,7 +23,7 @@ makes an IPv4-only LAN work behind an IPv6-only mobile APN.
 | ZTE MC8510D (upstream)     |
 | - root SSH (dropbear)      |
 | - 464xlat CLAT (464-clatd) |
-| - DNS64 forwarder          |
+| - DNS forwarder (public resolvers) |
 | WAN: IPv6-only APN (ccmni2)|
 +---------------------------+
               |
@@ -74,8 +75,8 @@ itself.
 
 4. **464xlat / NAT64** — installed the `464xlat` and `kmod-nat46` packages (plus
    IPv6 firewall tools), enabled the vendor `zte_clatd.sh` helper, pointed LAN
-   DNS at the carrier's IPv6 DNS64 resolver, and verified synthesized AAAA
-   records for `ipv4only.arpa`.
+   DNS at public IPv4/IPv6 resolvers, and verified A/AAAA resolution and IPv4
+   reachability through CLAT.
    Details: [docs/02-464xlat.md](docs/02-464xlat.md)
 
 5. **Persistence and boot tuning** — installed an interface hotplug that starts
@@ -85,7 +86,7 @@ itself.
    Details: [docs/03-persistence-and-boot.md](docs/03-persistence-and-boot.md)
 
 6. **Verification** — end-to-end PC tests over Wi-Fi: gateway ping, DNS and
-   DNS64 resolution, IPv4/IPv6 public addresses, ICMP reachability, and
+   DNS resolution, IPv4/IPv6 public addresses, ICMP reachability, and
    throughput; repeated after cold boots.
    Details: [docs/04-verification.md](docs/04-verification.md)
 
@@ -100,7 +101,7 @@ itself.
 | `/etc/config/ddns` | contains `ROOT_HASH`; boot prologue resets root password from it |
 | `/etc/config/zwrt_tunnel` | persisted CLAT section (`type`, `enable`, prefix, address) |
 | `/etc/config/zwrt_router` | persisted `dnsmasq.resolvfile` |
-| `/etc/resolv-464.conf` | carrier IPv6 DNS64 resolver |
+| `/etc/resolv-464.conf` | public IPv4/IPv6 resolvers |
 | `/etc/hotplug.d/iface/98-464xlat-start` | starts CLAT on `zte_wan6` ifup |
 | `/etc/init.d/clat464`, `/etc/rc.d/S99clat464` | non-blocking fallback starter |
 | `/etc/firewall.user` | stock file (no custom rules; fw3 owns the SNAT rule) |
