@@ -1,0 +1,26 @@
+# Sensitive device data — never commit
+*.bin
+*.img
+*.db
+backup*
+patched_backup*
+postreboot_backup*
+back_parameter
+newhash.txt
+flashdump/
+flashdump/**
+*.sha256
+
+# Local logs that can contain live addresses
+*.log
+logs/
+output/
+raw-output/
+
+# Python / OS noise
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
